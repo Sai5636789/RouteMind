@@ -1,0 +1,777 @@
+openapi: 3.0.3
+info:
+  title: RouteMind API
+  version: 0.1.0
+  description: >-
+    Fleet tracking and delivery route optimization. Generated from the
+    Spring controllers in backend/src/main/java/com/routemind; request/response
+    bodies are intentionally permissive (free-form objects) where the DTO shape
+    is owned by the backend code -- see the *Request/*Response records there.
+servers:
+  - url: http://localhost:8080
+    description: Local docker compose backend
+security:
+  - bearerAuth: []
+paths:
+  /api/v1/health:
+    get:
+      summary: Health check
+      operationId: get_api_v1_health
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+  /api/v1/auth/login:
+    post:
+      summary: Dispatcher login, returns JWT
+      operationId: post_api_v1_auth_login
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JsonObject'}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+  /api/v1/vehicles:
+    get:
+      summary: List vehicles
+      operationId: get_api_v1_vehicles
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+    post:
+      summary: Create vehicle
+      operationId: post_api_v1_vehicles
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JsonObject'}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+  /api/v1/vehicles/{id}:
+    get:
+      summary: Get vehicle
+      operationId: get_api_v1_vehicles_id
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+    put:
+      summary: Update vehicle
+      operationId: put_api_v1_vehicles_id
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string}
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JsonObject'}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+    delete:
+      summary: Delete vehicle
+      operationId: delete_api_v1_vehicles_id
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+  /api/v1/vehicles/{id}/status:
+    patch:
+      summary: Update vehicle status
+      operationId: patch_api_v1_vehicles_id_status
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string}
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JsonObject'}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+  /api/v1/drivers:
+    get:
+      summary: List drivers
+      operationId: get_api_v1_drivers
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+    post:
+      summary: Create driver
+      operationId: post_api_v1_drivers
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JsonObject'}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+  /api/v1/drivers/{id}:
+    get:
+      summary: Get driver
+      operationId: get_api_v1_drivers_id
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+    put:
+      summary: Update driver
+      operationId: put_api_v1_drivers_id
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string}
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JsonObject'}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+    delete:
+      summary: Delete driver
+      operationId: delete_api_v1_drivers_id
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+  /api/v1/drivers/{id}/status:
+    patch:
+      summary: Update driver status
+      operationId: patch_api_v1_drivers_id_status
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string}
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JsonObject'}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+  /api/v1/orders:
+    get:
+      summary: List orders
+      operationId: get_api_v1_orders
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+    post:
+      summary: Create order
+      operationId: post_api_v1_orders
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JsonObject'}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+  /api/v1/orders/{id}:
+    get:
+      summary: Get order
+      operationId: get_api_v1_orders_id
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+    put:
+      summary: Update order
+      operationId: put_api_v1_orders_id
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string}
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JsonObject'}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+    delete:
+      summary: Delete order
+      operationId: delete_api_v1_orders_id
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+  /api/v1/orders/{id}/assign:
+    post:
+      summary: Assign order
+      operationId: post_api_v1_orders_id_assign
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string}
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JsonObject'}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+  /api/v1/orders/{id}/start-transit:
+    post:
+      summary: Mark order in transit
+      operationId: post_api_v1_orders_id_start_transit
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string}
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JsonObject'}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+  /api/v1/orders/{id}/deliver:
+    post:
+      summary: Mark order delivered
+      operationId: post_api_v1_orders_id_deliver
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string}
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JsonObject'}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+  /api/v1/orders/{id}/cancel:
+    post:
+      summary: Cancel order
+      operationId: post_api_v1_orders_id_cancel
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string}
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JsonObject'}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+  /api/v1/orders/by-vehicle/{vehicleId}:
+    get:
+      summary: Orders by vehicle
+      operationId: get_api_v1_orders_by_vehicle_vehicleId
+      parameters:
+        - name: vehicleId
+          in: path
+          required: true
+          schema: {type: string}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+  /api/v1/orders/by-driver/{driverId}:
+    get:
+      summary: Orders by driver
+      operationId: get_api_v1_orders_by_driver_driverId
+      parameters:
+        - name: driverId
+          in: path
+          required: true
+          schema: {type: string}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+  /api/v1/depots:
+    get:
+      summary: List depots
+      operationId: get_api_v1_depots
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+  /api/v1/depots/{id}:
+    get:
+      summary: Get depot
+      operationId: get_api_v1_depots_id
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+  /api/v1/tracking/vehicles:
+    get:
+      summary: Latest position of every tracked vehicle
+      operationId: get_api_v1_tracking_vehicles
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+  /api/v1/tracking/vehicles/{vehicleId}:
+    get:
+      summary: Latest position of one vehicle
+      operationId: get_api_v1_tracking_vehicles_vehicleId
+      parameters:
+        - name: vehicleId
+          in: path
+          required: true
+          schema: {type: string}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+  /api/v1/tracking/vehicles/nearby:
+    get:
+      summary: Vehicles near a point
+      operationId: get_api_v1_tracking_vehicles_nearby
+      parameters:
+        - {name: latitude, in: query, required: true, schema: {type: number}}
+        - {name: longitude, in: query, required: true, schema: {type: number}}
+        - {name: radiusMetres, in: query, required: false, schema: {type: number}}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+  /api/v1/routing/route:
+    post:
+      summary: Road route through waypoints (OSRM)
+      operationId: post_api_v1_routing_route
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JsonObject'}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '503': {description: Routing/optimization provider unavailable (OSRM down or disabled)}
+  /api/v1/routing/matrix:
+    post:
+      summary: Travel-time/distance matrix (OSRM)
+      operationId: post_api_v1_routing_matrix
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JsonObject'}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '503': {description: Routing/optimization provider unavailable (OSRM down or disabled)}
+  /api/v1/routing/status:
+    get:
+      summary: Routing provider status
+      operationId: get_api_v1_routing_status
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '503': {description: Routing/optimization provider unavailable (OSRM down or disabled)}
+  /api/v1/optimization/optimize:
+    post:
+      summary: Optimize given orders/vehicles
+      operationId: post_api_v1_optimization_optimize
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JsonObject'}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '503': {description: Routing/optimization provider unavailable (OSRM down or disabled)}
+  /api/v1/optimization/optimize-current:
+    post:
+      summary: Optimize current pending orders
+      operationId: post_api_v1_optimization_optimize_current
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JsonObject'}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '503': {description: Routing/optimization provider unavailable (OSRM down or disabled)}
+  /api/v1/optimization/compare:
+    post:
+      summary: Compare optimized vs baseline
+      operationId: post_api_v1_optimization_compare
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JsonObject'}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '503': {description: Routing/optimization provider unavailable (OSRM down or disabled)}
+  /api/v1/optimization/compare-current:
+    post:
+      summary: Compare for current pending orders
+      operationId: post_api_v1_optimization_compare_current
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JsonObject'}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '503': {description: Routing/optimization provider unavailable (OSRM down or disabled)}
+  /api/v1/incidents:
+    get:
+      summary: List incidents
+      operationId: get_api_v1_incidents
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+    post:
+      summary: Report incident
+      operationId: post_api_v1_incidents
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JsonObject'}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+  /api/v1/incidents/{id}:
+    get:
+      summary: Get incident
+      operationId: get_api_v1_incidents_id
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+  /api/v1/incidents/{id}/reroute:
+    post:
+      summary: Reroute around incident
+      operationId: post_api_v1_incidents_id_reroute
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string}
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JsonObject'}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+  /api/v1/incidents/{id}/resolve:
+    post:
+      summary: Resolve incident
+      operationId: post_api_v1_incidents_id_resolve
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string}
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JsonObject'}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+  /api/v1/dispatch/plans:
+    get:
+      summary: List dispatch plans
+      operationId: get_api_v1_dispatch_plans
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+    post:
+      summary: Create dispatch plan
+      operationId: post_api_v1_dispatch_plans
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JsonObject'}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+  /api/v1/dispatch/plans/{id}:
+    get:
+      summary: Get dispatch plan
+      operationId: get_api_v1_dispatch_plans_id
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+  /api/v1/dispatch/plans/{id}/assign-driver:
+    post:
+      summary: Assign driver to plan
+      operationId: post_api_v1_dispatch_plans_id_assign_driver
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string}
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JsonObject'}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+  /api/v1/dispatch/plans/{id}/approve:
+    post:
+      summary: Approve dispatch plan
+      operationId: post_api_v1_dispatch_plans_id_approve
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string}
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JsonObject'}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+  /api/v1/dispatch/plans/{id}/reject:
+    post:
+      summary: Reject dispatch plan
+      operationId: post_api_v1_dispatch_plans_id_reject
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string}
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JsonObject'}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+  /api/v1/dispatch/plans/{id}/cancel:
+    post:
+      summary: Cancel dispatch plan
+      operationId: post_api_v1_dispatch_plans_id_cancel
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string}
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JsonObject'}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+  /api/v1/dispatch/driver/{driverId}/route:
+    get:
+      summary: Driver route
+      operationId: get_api_v1_dispatch_driver_driverId_route
+      parameters:
+        - name: driverId
+          in: path
+          required: true
+          schema: {type: string}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+  /api/v1/dispatch/stops/{stopId}/delivery:
+    post:
+      summary: Record stop delivery outcome
+      operationId: post_api_v1_dispatch_stops_stopId_delivery
+      parameters:
+        - name: stopId
+          in: path
+          required: true
+          schema: {type: string}
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JsonObject'}
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/JsonObject'}}}}
+        '400': {description: Validation error, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+        '401': {description: Missing or invalid JWT}
+        '404': {description: Not found, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Token from POST /api/v1/auth/login
+  schemas:
+    JsonObject:
+      type: object
+      additionalProperties: true
+    ApiError:
+      type: object
+      properties:
+        status: {type: integer}
+        error: {type: string}
+        message: {type: string}
+        path: {type: string}
